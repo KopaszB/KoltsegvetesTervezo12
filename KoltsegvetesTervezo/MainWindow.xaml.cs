@@ -20,9 +20,26 @@ namespace KoltsegvetesTervezo
     /// </summary>
     public partial class MainWindow : Window
     {
+        List<Bevetel> bevetelek = new List<Bevetel>();
+        List<Kiadas> kiadasok = new List<Kiadas>();
+        static int teljesOsszeg = 0;
         public MainWindow()
         {
             InitializeComponent();
+        }
+
+        private void btn_bevHozzaad_Click(object sender, RoutedEventArgs e)
+        {
+            string leiras = tbx_bevForras.Text;
+            int osszeg = int.Parse(tbx_bevOsszeg.Text);
+            var ujBevetel = new Bevetel(leiras, osszeg);
+            bevetelek.Add(ujBevetel);
+            teljesOsszeg = teljesOsszeg + osszeg;
+        }
+
+        private void btn_kiadHozzaad_Click(object sender, RoutedEventArgs e)
+        {
+
         }
     }
 }

@@ -62,7 +62,8 @@
                            FontWeight="Black"
                            Foreground="Green"
                            FontSize="20"
-                           Margin="0 50 0 0"/>
+                           Margin="0 50 0 0"
+                           Name="tbl_teljesBevetel"/>
             </StackPanel>
         </Border>
         <!--teljes kiadás-->
@@ -83,7 +84,8 @@
                            FontWeight="Black"
                            Foreground="Red"
                            FontSize="20"
-                           Margin="0 50 0 0"/>
+                           Margin="0 50 0 0"
+                           Name="tbl_teljesKiadas"/>
             </StackPanel>
         </Border>
         <!--Egyenleg-->
@@ -110,7 +112,7 @@
                            FontWeight="Black"
                            Foreground="#FF3C78BB"
                            FontSize="20"
-                           />
+                           Name="tbl_Egyenleg"/>
                 </StackPanel>
                 
             </StackPanel>
@@ -142,7 +144,8 @@
                                  Padding="5"
                                  Background="Transparent"
                                  BorderThickness="0"
-                                 Foreground="#FF4C4C4C"/>
+                                 Foreground="#FF4C4C4C"
+                                 Name="tbx_bevForras"/>
                     </Border>
                 </GroupBox>
                 <GroupBox Header="Összeg (ft)" BorderBrush="Transparent"
@@ -156,7 +159,8 @@
                                  Padding="5"
                                  Background="Transparent"
                                  BorderThickness="0"
-                                 Foreground="#FF4C4C4C"/>
+                                 Foreground="#FF4C4C4C"
+                                 Name="tbx_bevOsszeg"/>
                     </Border>
                 </GroupBox>
                 <Border CornerRadius="5"
@@ -169,7 +173,9 @@
                             Background="Transparent"
                             Foreground="White"
                             FontWeight="Bold"
-                            BorderThickness="0"/>
+                            BorderThickness="0"
+                            Name="btn_bevHozzaad"
+                            Click="btn_bevHozzaad_Click"/>
                 </Border>
             </StackPanel>
         </Border>
@@ -185,12 +191,12 @@
                 >
             <StackPanel Orientation="Vertical"
                         Margin="15">
-                <TextBlock Text="Bevétel Hozzáadása"
+                <TextBlock Text="Kiadás Hozzáadása"
                            Foreground="Black"
                            FontWeight="DemiBold"/>
                 <GroupBox Header="Kategória" BorderBrush="Transparent"
                           FontWeight="DemiBold"
-                          Margin="0 30 0 10">
+                          Margin="0 10 0 0">
                     <Border CornerRadius="5"
                             BorderBrush="#FFEAEAEA"
                             BorderThickness="1"
@@ -200,7 +206,8 @@
                                  Padding="5"
                                  Background="Transparent"
                                  BorderThickness="0"
-                                 Foreground="#FF4C4C4C">
+                                 Foreground="#FF4C4C4C"
+                            Name="cbx_kategoria">
                             <ComboBoxItem Content="Válasszon kategóriát" IsSelected="True"/>
                         </ComboBox>
                     </Border>
@@ -216,9 +223,52 @@
                                  Padding="5"
                                  Background="Transparent"
                                  BorderThickness="0"
-                                 Foreground="#FF4C4C4C"/>
+                                 Foreground="#FF4C4C4C"
+                                 Name="tbx_leiras"/>
                     </Border>
                 </GroupBox>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <GroupBox Header="Összeg (ft)" BorderBrush="Transparent"
+                          FontWeight="DemiBold">
+                        <Border CornerRadius="5"
+                            BorderBrush="#FFEAEAEA"
+                            BorderThickness="1"
+                            Background="#FFEAEAEA"
+                            Margin="0 5 0 0">
+                            <TextBox Text="0"
+                                 Padding="5"
+                                 Background="Transparent"
+                                 BorderThickness="0"
+                                 Foreground="#FF4C4C4C"
+                                     Name="tbx_kiadOsszeg"/>
+                        </Border>
+                    </GroupBox>
+                    <GroupBox Header="Dátum"                           BorderBrush="Transparent"
+                              FontWeight="DemiBold"
+                              Grid.Column="1">
+                        <Border CornerRadius="5"
+                            BorderBrush="#FFEAEAEA"
+                            BorderThickness="1"
+                            Background="#FFEAEAEA"
+                            Margin="0 5 0 0">
+                            <DatePicker 
+                                 Padding="5"
+                                 Background="Transparent"
+                                 BorderThickness="0"
+                                 Foreground="#FF4C4C4C"
+                                 FontSize="10"
+                                Name="dp_datum"/>
+                        </Border>
+                    </GroupBox>
+
+                </Grid>
+                
                 <Border CornerRadius="5"
                         BorderThickness="1"
                         BorderBrush="Black"
@@ -229,8 +279,40 @@
                             Background="Transparent"
                             Foreground="White"
                             FontWeight="Bold"
-                            BorderThickness="0"/>
+                            BorderThickness="0"
+                            Name="btn_kiadHozzaad" 
+                            Click="btn_kiadHozzaad_Click"/>
                 </Border>
+            </StackPanel>
+        </Border>
+
+        <!--kiadások-->
+        <Border Background="White"
+                Width="auto"
+                Height="280"
+                Grid.Column="5"
+                Grid.Row="4"
+                BorderBrush="LightGray"
+                BorderThickness="1"
+                CornerRadius="15">
+            <StackPanel Orientation="Vertical"
+                        Margin="15">
+                <TextBlock Text="Kiadások"
+                           Foreground="Black"
+                           FontWeight="DemiBold"/>
+                <DataGrid Margin="0 5 0 0"
+                          IsReadOnly="True"
+                          Foreground="Gray"
+                          FontWeight="DemiBold"
+                          FontSize="10"
+                          Name="dg_kiadasok">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Width="*" Header="Dátum"/>
+                        <DataGridTextColumn Width="*" Header="Kategória"/>
+                        <DataGridTextColumn Width="*" Header="Összeg"/>
+                    </DataGrid.Columns>
+                    
+                </DataGrid>
             </StackPanel>
         </Border>
 
